@@ -1,0 +1,62 @@
+﻿ body {
+    /* Set body background color */
+    background-color: #ffe5e5;
+    height: 904px;
+    background-image: url('');
+}
+
+#menu {
+    list-style-type: none;
+    margin: 0;
+    padding: 0;
+    background-color: #C0C0C0; /* Dark green background color */
+    overflow: hidden;
+}
+
+#menu li {
+    float: left;
+    width: 172px;
+}
+
+#menu a {
+    display: block;
+    color: white;
+    text-align: center;
+    padding: 14px 16px;
+    text-decoration: none;
+}
+
+#menu a:hover {
+    background-color: #45a049; /* Light green background color on hover */
+    color: white; /* Change text color on hover */
+    border-bottom: 2px solid #45a049; /* Add a bottom border on hover */
+}
+
+/* Add styles for each specific menu item */
+#menu .dashboard a {
+    background-color: #4CAF50;
+}
+
+#menu .lost-items a {
+    background-color: #FF6347; /* Tomato color */
+}
+
+#menu .found-items a {
+    background-color: #1E90FF; /* Dodger blue color */
+}
+
+#menu .user-management a {
+    background-color: #FFD700; /* Gold color */
+}
+
+#menu .reports a {
+    background-color: #9932CC; /* Dark orchid color */
+}
+
+#menu .notifications a {
+    background-color: #FFA500; /* Orange color */
+}
+
+#menu .user-feedback a {
+    background-color: #8B4513; /* Saddle brown color */
+}

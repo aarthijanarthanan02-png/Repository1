@@ -1,0 +1,149 @@
+﻿html, body {
+    height: 100%;
+    margin: 0;
+    padding: 0;
+    font-family: Sans-Serif;
+}
+.body {
+    background-image: url('http://localhost:49697/LOSTANDFOUND/img/Login.jpg');
+    background-attachment: inherit;
+    background-repeat: no-repeat;
+    background-position: top;
+    background-size: cover;
+    display: flex;
+}
+.user {
+    width: 98px;
+    height: 87px;
+    overflow: hidden;
+    top: 51px;
+    left: 24px;
+    margin-left: 107px;
+}
+.loginbox {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 400px;
+    height: 600px;
+    padding: 80px 40px;
+    box-sizing: border-box;
+    background: rgba(0, 0, 0, 0.5);
+}
+.loginbox img {
+    max-width: 100%; /* Maximize image width */
+    max-height: 100%; /* Maximize image height */
+}
+h2 {
+    padding: 0;
+    margin: 0;
+    text-align: center;
+    color: white;
+    cursor: pointer;
+}
+h2::after
+{
+    content:"";
+    position: absolute;
+    bottom: -5px;
+    height: 4px;
+    width:100%;
+    left: 0;
+}
+.lb1email, .lb1pass {
+    font-weight: bold;
+    color: #fff;
+    }
+.txtemail, .txtpass, .btnsubmit 
+{
+       width: 100%;
+    margin-bottom: 20px;
+}
+.txtemail, .txtpass {
+    border: none;
+    border-bottom: 3px solid #fff;
+    outline: none;
+    height: 40px;
+       font-size: 16px;
+       color: #fff;
+    background-color: transparent;
+}
+::placeholder {
+    color: #fff;
+}
+.btnsubmit 
+{
+    
+    
+             width:100%;
+             height:40px;
+             background:#fff;
+             border:none;
+             outline:none;
+             border-radius:40px;
+             cursor: pointer;
+             font-size:1em;
+             color:##000;
+             font-weight:500;
+         
+    
+    border: none;
+    outline: none;
+    height: 40px;
+    font-size: 16px;
+    color: #fff;
+    background-color: gray;
+    cursor: pointer;
+    border-radius: 20px;
+    transition: 0.3s ease-in-out;
+    padding: 8px 22px;
+    background:#7d2ae8;
+    }
+    .btnsubmit
+    {
+    transform: scale(0.96);
+} 
+.btnsubmit:hover {
+    background-color: rgb(255, 217, 9);
+}
+ .btnforget {
+    font-size: 16px;
+    font-weight: 700;
+    text-decoration: none;
+    color: #fff;
+   cursor: pointer;
+}
+.btnforget:hover {
+    background-color: rgb(255, 217, 9);
+    text-decoration: underline;
+    text-align:center;
+}
+.register 
+{
+   margin:-15 0 15px;
+             font-size:.9em;
+             color:#fff;
+             display:flex;
+             justify-content: space-between; 
+}
+      .remember-forgot
+         {
+             margin:-15 0 15px;
+             font-size:.9em;
+             color:#fff;
+             display:flex;
+             justify-content: space-between;
+         }
+      
+     .ad-rotator {
+    max-width: 100%;
+    max-height: 100%;
+    width: auto;
+    height: auto;
+    display: block;
+    margin: auto;
+    background-repeat: no-repeat;
+    background-size:contain;
+}
+

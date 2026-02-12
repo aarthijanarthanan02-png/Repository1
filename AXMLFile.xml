@@ -1,0 +1,25 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Advertisements>
+  <Ad>
+    <ImageUrl>http://localhost:54671/LOSTANDFOUND/apic/1log.jpg</ImageUrl>
+    <NavigateUrl>http://example.com/page1</NavigateUrl>
+    <AlternateText>Advertisement 1</AlternateText>
+    <Impression>1</Impression>
+    <Keyword>search</Keyword>
+  </Ad>
+  <Ad>
+    <ImageUrl>http://localhost:49734/LOSTANDFOUND/apic/2a.jpg</ImageUrl>
+    <NavigateUrl>http://example.com/page2</NavigateUrl>
+    <AlternateText>Advertisement 2</AlternateText>
+    <Impression>1</Impression>
+    <Keyword>search</Keyword>
+  </Ad>
+  <Ad>
+    <ImageUrl>http://localhost:54671/LOSTANDFOUND/apic/5a.jpg</ImageUrl>
+    <NavigateUrl>http://example.com/page2</NavigateUrl>
+    <AlternateText>Advertisement 2</AlternateText>
+    <Impression>1</Impression>
+    <Keyword>search</Keyword>
+  </Ad>
+  <!-- Add more advertisement entries as needed -->
+</Advertisements>

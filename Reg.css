@@ -1,0 +1,39 @@
+﻿body {
+    /* Set body background color */
+    background-color:#ffe5e5;
+    height: 904px;
+    }
+
+#menu {
+    width: 1157px;
+    height: 40px;
+    /* Set menu background color */
+  background-color:#C0C0C0;
+}
+
+#menu li {
+    width: 172px;
+    height: 30px;
+    padding-top: 10px;
+    padding-left: 25px;
+    padding-right: 15px;
+    float: left;
+    font-size: 18px;
+    margin-left: -30px;
+    list-style: none;
+    /* Set menu item text color */
+    color:black;
+}
+
+#menu li a {
+    /* Set link text color */
+    color: #fff;
+    /* Set link text decoration */
+    text-decoration: none;
+}
+
+#menu li a:hover {
+    font-size: 22px;
+    /* Set link text color on hover */
+    color: #ffcc00;
+}

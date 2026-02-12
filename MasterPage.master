@@ -1,0 +1,450 @@
+﻿<%@ Master Language="C#" AutoEventWireup="true" CodeFile="MasterPage.master.cs" Inherits="MasterPage" %>
+
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head id="Head1" runat="server">
+
+    
+    <asp:ContentPlaceHolder id="head" runat="server">
+    
+    </asp:ContentPlaceHolder>
+<%-- <link rel="publisher" href="https://plus.google.com/u/0/113257529672159926348">
+  <link rel="author" href="https://plus.google.com/u/0/113257529672159926348">--%>
+<meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
+<title>ONLINE BLOODBANK</title>
+<%--<META name="description"  content="Free Organisation website Template by webvator.com">
+<META content="organisation template" name="keywords">--%>
+
+
+<link rel="stylesheet" href="support/style.css" type="text/css" media="screen" />
+
+<!--- start --->
+<script src="js/jquery-1.3.2.min.js" type="text/javascript"></script>
+<script type="text/javascript" src="js/jquery.min.js"></script>
+
+<script type="text/javascript" src="js/fadeslideshow.js">
+
+</script>
+
+<script type="text/javascript">
+
+    var mygallery = new fadeSlideShow({
+        wrapperid: "fadeshow1",
+        dimensions: [600, 300],
+        imagearray: [
+	    ["graphics/slides/1.jpg", "", "", "HELP SAVE THE LIFE GIVE THE GIFT OF BLOOD"],
+	    ["graphics/slides/2.jpg", "", "", " ONE ORGAN DONOR CAN SAVE 8 LIVES"],
+		["graphics/slides/3.jpg", "", "", "YOU CAN MAKE A DIFFERENT"],
+		["graphics/slides/4.jpg", "", "", "SHARE LIFE"],
+		["graphics/slides/5.jpg", "", "", "SAVE A LIFE GIVE ORGANS"],
+        ["graphics/slides/6.jpg", "", "", "DONATE BLOOD AND YOU CAN MAKE A HUGE DIFFERENCE TO SOMEONE IN NEED"],
+         ["graphics/slides/7.jpg", "", "", "LIFE SAVING AND HEALING"],
+
+
+	],
+        displaymode: { type: 'auto', pause: 2500, cycles: 0, wraparound: false },
+        persist: false,
+        fadeduration: 500,
+        descreveal: "ondemand",
+        togglerid: ""
+    })
+
+
+
+</script>
+
+
+<!--end -->
+<!-- start sroller -->
+<style type="text/css">
+
+
+
+#pscroller1{
+width: 290px;
+height: 120px;
+border: 1px solid #333;
+padding: 5px;
+background-color: #fff;
+}
+
+
+}
+</style>
+
+<script type="text/javascript">
+
+
+    var pausecontent = new Array()
+    pausecontent[0] = '<B><a href="">Save People</a></B><br /><b>1.<br>2.<br>3.<br>4.<br>5. </b>'
+    pausecontent[1] = '<B><a href="#">CONTACT US:</a></B><br /><b>ONLINE:www.onlinebloodbank.com <br></b>'
+    //    pausecontent[2] = '<B><a href="#"></a></B><br />Anyone who has time, energy, expertise,contacts, ideas or money can offer to help us.We are seeking matched funding and donations to reach our target.<BR><BR><I>Please contact Sed at elit non es  by telephone or in writing if you are able to help in any way.</I>'
+    //    pausecontent[3] = '<B><a href="#" target="_new">Our school</a></B><br />If you are able to make a financial donation, please:<BR>-Send us a cheque made payable to ‘<U>Care for child Today</U>’.<BR>- Donate a regular amount each month via standing order.  Please contact us for a form.'
+
+
+
+</script>
+
+<script type="text/javascript">
+    function pausescroller(content, divId, divClass, delay) {
+        this.content = content //message array content
+        this.tickerid = divId //ID of ticker div to display information
+        this.delay = delay //Delay between msg change, in miliseconds.
+        this.mouseoverBol = 0 //Boolean to indicate whether mouse is currently over scroller (and pause it if it is)
+        this.hiddendivpointer = 1 //index of message array for hidden div
+        document.write('<div id="' + divId + '" class="' + divClass + '" style="position: relative; overflow: hidden"><div class="innerDiv" style="position: absolute; width: 100%" id="' + divId + '1">' + content[0] + '</div><div class="innerDiv" style="position: absolute; width: 100%; visibility: hidden" id="' + divId + '2">' + content[1] + '</div></div>')
+        var scrollerinstance = this
+        if (window.addEventListener) //run onload in DOM2 browsers
+            window.addEventListener("load", function () { scrollerinstance.initialize() }, false)
+        else if (window.attachEvent) //run onload in IE5.5+
+            window.attachEvent("onload", function () { scrollerinstance.initialize() })
+        else if (document.getElementById) //if legacy DOM browsers, just start scroller after 0.5 sec
+            setTimeout(function () { scrollerinstance.initialize() }, 500)
+    }
+
+    // -------------------------------------------------------------------
+    // initialize()- Initialize scroller method.
+    // -Get div objects, set initial positions, start up down animation
+    // -------------------------------------------------------------------
+
+    pausescroller.prototype.initialize = function () {
+        this.tickerdiv = document.getElementById(this.tickerid)
+        this.visiblediv = document.getElementById(this.tickerid + "1")
+        this.hiddendiv = document.getElementById(this.tickerid + "2")
+        this.visibledivtop = parseInt(pausescroller.getCSSpadding(this.tickerdiv))
+        //set width of inner DIVs to outer DIV's width minus padding (padding assumed to be top padding x 2)
+        this.visiblediv.style.width = this.hiddendiv.style.width = this.tickerdiv.offsetWidth - (this.visibledivtop * 2) + "px"
+        this.getinline(this.visiblediv, this.hiddendiv)
+        this.hiddendiv.style.visibility = "visible"
+        var scrollerinstance = this
+        document.getElementById(this.tickerid).onmouseover = function () { scrollerinstance.mouseoverBol = 1 }
+        document.getElementById(this.tickerid).onmouseout = function () { scrollerinstance.mouseoverBol = 0 }
+        if (window.attachEvent) //Clean up loose references in IE
+            window.attachEvent("onunload", function () { scrollerinstance.tickerdiv.onmouseover = scrollerinstance.tickerdiv.onmouseout = null })
+        setTimeout(function () { scrollerinstance.animateup() }, this.delay)
+    }
+
+
+    // -------------------------------------------------------------------
+    // animateup()- Move the two inner divs of the scroller up and in sync
+    // -------------------------------------------------------------------
+
+    pausescroller.prototype.animateup = function () {
+        var scrollerinstance = this
+        if (parseInt(this.hiddendiv.style.top) > (this.visibledivtop + 5)) {
+            this.visiblediv.style.top = parseInt(this.visiblediv.style.top) - 5 + "px"
+            this.hiddendiv.style.top = parseInt(this.hiddendiv.style.top) - 5 + "px"
+            setTimeout(function () { scrollerinstance.animateup() }, 50)
+        }
+        else {
+            this.getinline(this.hiddendiv, this.visiblediv)
+            this.swapdivs()
+            setTimeout(function () { scrollerinstance.setmessage() }, this.delay)
+        }
+    }
+
+    // -------------------------------------------------------------------
+    // swapdivs()- Swap between which is the visible and which is the hidden div
+    // -------------------------------------------------------------------
+
+    pausescroller.prototype.swapdivs = function () {
+        var tempcontainer = this.visiblediv
+        this.visiblediv = this.hiddendiv
+        this.hiddendiv = tempcontainer
+    }
+
+    pausescroller.prototype.getinline = function (div1, div2) {
+        div1.style.top = this.visibledivtop + "px"
+        div2.style.top = Math.max(div1.parentNode.offsetHeight, div1.offsetHeight) + "px"
+    }
+
+    // -------------------------------------------------------------------
+    // setmessage()- Populate the hidden div with the next message before it's visible
+    // -------------------------------------------------------------------
+
+    pausescroller.prototype.setmessage = function () {
+        var scrollerinstance = this
+        if (this.mouseoverBol == 1) //if mouse is currently over scoller, do nothing (pause it)
+            setTimeout(function () { scrollerinstance.setmessage() }, 100)
+        else {
+            var i = this.hiddendivpointer
+            var ceiling = this.content.length
+            this.hiddendivpointer = (i + 1 > ceiling - 1) ? 0 : i + 1
+            this.hiddendiv.innerHTML = this.content[this.hiddendivpointer]
+            this.animateup()
+        }
+    }
+
+    pausescroller.getCSSpadding = function (tickerobj) { //get CSS padding value, if any
+        if (tickerobj.currentStyle)
+            return tickerobj.currentStyle["paddingTop"]
+        else if (window.getComputedStyle) //if DOM2
+            return window.getComputedStyle(tickerobj, "").getPropertyValue("padding-top")
+        else
+            return 0
+    }
+
+</script>
+<!-- end scroller -->
+
+</head>
+
+<body>
+
+    <form id="form1" runat="server">
+
+<div id="wrap">
+ <div id="header" style="background-image:url(graphics/banner.jpg);"><table width="100%" border="0" cellspacing="0" cellpadding="0" height="129">
+  <tr>
+    <td width="70%" align="left" valign="top" bgcolor="#CC99FF">&nbsp;</td>
+    <td width="30%" align="right" valign="middle" bgcolor="#CC99FF"></td>
+  </tr>
+</table>
+
+</div>
+<div id="navbar">
+
+	<div id="navbarleft">
+		<ul id="nav">
+			<li><a href="home.aspx" style="background-color:#669922">Home</a></li>
+			<%--<li><a href="about.aspx" >About Us</a>
+
+</li>--%>
+<li><a href="blooddonors.aspx">Blood Donors</a></li>
+<%--<li><a href="#" title="What we do">DepartmentActivities</a>
+<ul class='children'>
+	<li><a href="pp.aspx" >OrganizingProgram  </a></li>
+	<li><a href="userview.aspx">IndustrialVisit</a></li>
+	<li><a href="staff.aspx">StaffMeeting </a></li>
+	  <li><a href="parents.aspx">ParentsMeeting</a></li>
+      <li><a href="epp.aspx">EPP</a></li>
+      <li><a href="cqc.aspx">CQC</a></li>
+      <li><a href="deeds.aspx">DEEDS</a></li>
+      <li><a href="good.aspx">GoodMorningTalk</a></li>	
+</ul>
+</li>--%>
+
+
+
+<li><a href="Organdonors.aspx">Organ Donors</a>
+</li>
+
+<li><a href="Needblood.aspx">Need blood/organs</a></li>
+<li><a href="OrgansBlood.aspx">Availablity of Organs/Blood</a></li>
+<li><a href="admin.aspx">Admin</a>
+</li>
+
+	  </ul>
+	</div>
+</div>
+
+<div style="clear:both;"></div>
+
+
+<div id="subnavbar">
+
+	<ul id="subnav">
+
+	</ul>
+	
+</div>
+
+<div style="clear:both;"></div>
+<div id="content">
+
+	<div id="homepage">
+    
+    					
+        <div id="homepagetop">
+			
+            <div class="featuredtop">
+            
+				<div id="featured">
+	
+<div id="fadeshow1"></div>
+
+	         
+</div></div></div>
+<div id="homepagebottom">
+<div class="hpbottom"><marquee><b><h1><p style="font-family: 'times New Roman', Times, serif; font-size: xx-large; font-weight: bold; font-style: inherit; text-transform: capitalize; color: #000000; text-decoration: blink;">Blood and Organ Transplantations</p></h1></b></marquee>
+ </div></div></div>
+	
+<!-- begin sidebar -->
+
+<div id="sidebar">
+<ul id="sidebarwidgeted">
+<li id="text-405101421" class="widget widget_text">
+<h2 class="widgettitle" style="background-color:#FF9900;">DONATE BLOOD/ORGANS | SAVE LIFE</h2>
+<div class="textwidget">
+<img src="graphics/A.gif" border="0" /></div></li>
+<li id="global-translator" class="widget widget_global_translator">
+<h2 class="widgettitle" style="background-color:#669922;"> DONATE YOUR OGANS/BLOOD AND MAKE A DIFFERENCE</h2>
+ <!--FLAG_BAR_BEGIN--> <a href=""><img src="graphics/T.jpg" border="0" /></a> <!--FLAG_BAR_END--></li>
+<li id="text-371685491" class="widget widget_text">
+<div class="textwidget">
+<h2 class="widgettitle" style="background-color:#669922;"> &nbsp;&nbsp; NEWS AND EVENTS: <script type="text/javascript">                                                                                             var mdate = new Date(); document.write(mdate.getFullYear());</script></h2>		
+<script type="text/javascript">    new pausescroller(pausecontent, "pscroller1", "someclass", 10000)
+</script></div></li>
+<li id="text-405101423" class="widget widget_text">
+<div class="textwidget">
+<div style="font-size:12px; padding-left:10px">
+    <span style="color:#000000; font-weight:bold">
+   <U></U></span><BR />
+<%--<a>USERNAME</a><asp:TextBox ID="TextBox1" runat="server" style="z-index: 1; left: 742px; top: 957px; position: absolute"></asp:TextBox><BR />
+--%>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; <a href="home.aspx" target="_blank" style="text-decoration: blink; font-size: x-large; font-weight: bold; color: #000000"></a><BR />
+ <%--<a href="" target="_blank">Linkedin</a><BR />
+ <a href="https://plus.google.com/113257529672159926348?rel=author">Google+</a>--%></div>
+</div></li><div class="fw_tabs_tabs_surround" id="fw_tabs_tabs_surround_1"><div id="fw_tabs_tabdisplay_x_1" class="fw_tabs_tabdisplay first"><ul class="tabbed_sidebar"></ul><div>&nbsp;</div></div></div>	
+</ul><!-- begin l_sidebar -->
+<div id="l_sidebar">
+<ul id="l_sidebarwidgeted"></ul></div>
+<!-- end l_sidebar -->	
+<!-- begin r_sidebar -->
+<div id="r_sidebar">
+<ul id="r_sidebarwidgeted"></ul>
+</div><!-- end r_sidebar -->	
+</div><!-- end sidebar -->		
+</div><!-- The main column ends  -->
+<!-- begin footer -->
+<div style="clear:both;"></div>
+<div id="footer">
+<p>ONLINE BLOOD AND ORGAN TRANSPLANTATIONS<script type="text/javascript">                                              var mdate = new Date(); document.write(mdate.getFullYear());</script> 
+    <span style="float:right; z-index: 1; left: 744px; top: 1116px; position: absolute; height: 14px; width: 143px;">
+<a href="http://webvator.com" target="_blank" style="color:#FFF; font-weight:bold; ">Website design </a> by  <a href="http://webvator.com" target="_blank" style="color:#FFF; font-weight:bold; padding-right:4px;" >506</a></span></p>
+</div><div id="wp-admin-bar"><div class="padder"></div></div>
+</div><script type="text/javascript">          jQuery(function ($) { //when DOM is ready
+              $.translate(function () {  //when the Google Language API is loaded
+                  function translateTo(destLang) { //this can be declared in the global scope too if you need it somewhere else
+                      $('body').translate('english', destLang, {   //translate from english to the selected language
+                          not: '.jq-translate-ui, .header',  //by default the generated element has this className
+                          fromOriginal: true   //always translate from english (even after the page has been translated)
+                      });
+                  }
+
+                  $.translate.ui('select', 'option')
+      .appendTo('#aj')    //insert the element to the page
+      .change(function () {   //when selecting another language      
+          translateTo($(this).val());
+          return false; //prevent default browser action
+      })
+              });
+          }) 
+</script>
+<script>
+    function googleTranslateElementInit() {
+        new google.translate.TranslateElement({
+            pageLanguage: 'en'
+        }, 'google_translate_element');
+    }
+</script>
+
+<script src="http://translate.google.com/translate_a/element.js?cb=googleTranslateElementInit"></script>
+
+    <div style="z-index: 1; left: 90px; top: 671px; position: absolute; height: 673px; width: 622px">
+        <asp:ContentPlaceHolder id="ContentPlaceHolder1" runat="server">
+        <br /> <br /> <br /><br /> <br /> <br /> <br /> <br /> <br /> <br /> <br /> <br /> <br /> <br /> <br /> <br /> <br /> <br /><br /> <br /> <br /><br /> <br /> <br /><br /> <br /> <br /> <br /> <br /> <br /> <br /> <br /> <br /> <br /> <br /> <br /> <br /> 
+            <br />
+            <br /> 
+            <br />
+            <br />
+            <br />
+            <br />
+            <br />
+            <br />
+            <br />
+            <br />
+            <br />
+            <br />
+            <br />
+            <br />
+            <br />
+            <br />
+            <br />
+            <br />
+            <br />
+            <br />
+            <br />
+            <br />
+            <br />
+            <br />
+            <br />
+            <br />
+            <br />
+            <br />
+            <br />
+            <br />
+            <br />
+            <br />
+            <br />
+            <br />
+            <br />
+            <br />
+            <br />
+            <br />
+            <br />
+            <br />
+            <br />
+            <br />
+            <br />
+            <br />
+            <br />
+            <br />
+            <br />
+            <br />
+            <br />
+            <br />
+            <br />
+            <br />
+            <br />
+            <br />
+            <br />
+            <br />
+            <br />
+            <br />
+            <br />
+            <br />
+            <br />
+            <br />
+            <br />
+            <br />
+            <br />
+            <br />
+            <br />
+            <br />
+            <br />
+            <br />
+            <br />
+            <br />
+            <br />
+            <br />
+            <br />
+            <br />
+            <br />
+            <br />
+            <br />
+            <br />
+            <br />
+            <br />
+            <br />
+            <br />
+            <br />
+            <br />
+            <br />
+            <br />
+            <br />
+            <br />
+            <br />
+            <br />
+            <br />
+            <br />
+            <br />
+            <br />
+            <br />
+            <br />
+            
+             </asp:ContentPlaceHolder>
+    </div>
+    </form>
+</body>
+</html>
